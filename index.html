@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KEVIN.EXE — Kevin Araujo · Full Stack & GameDev</title>
+  <meta name="description" content="Portfólio de Kevin Araujo — desenvolvedor full stack, cientista da computação, técnico em redes e game dev." />
+  <meta name="theme-color" content="#07060d" />
+  <meta property="og:title" content="KEVIN.EXE — Kevin Araujo" />
+  <meta property="og:description" content="Full Stack Dev · GameDev · Mestre de RPG. Pressione START." />
+  <meta property="og:url" content="https://www.kevinaraujo.dev.br/" />
+  <meta property="og:image" content="https://github.com/KevinAraujo22.png" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=JetBrains+Mono:wght@400;600;800&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css?v=2" />
+</head>
+<body class="crt">
+  <!-- ============ BOOT SCREEN ============ -->
+  <div id="boot" aria-hidden="true">
+    <pre id="boot-log"></pre>
+    <div class="boot-skip">[ clique ou aperte qualquer tecla para pular ]</div>
+  </div>
+
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- ============ HUD / NAV ============ -->
+  <header class="hud">
+    <a href="#start" class="hud-logo" aria-label="Início">
+      <span class="invader" aria-hidden="true"></span> KEVIN<span class="blink">_</span>
+    </a>
+    <div class="hud-bars" aria-hidden="true">
+      <div class="bar hp"><span>HP</span><i style="--v:100%"></i></div>
+      <div class="bar mp"><span>MP</span><i style="--v:72%"></i></div>
+      <div class="bar xp"><span>XP</span><i id="xpbar" style="--v:0%"></i></div>
+    </div>
+    <nav class="hud-menu" aria-label="Menu principal">
+      <a href="#ficha">Ficha</a>
+      <a href="#inventario">Inventário</a>
+      <a href="#quests">Quests</a>
+      <a href="#saves">Projetos</a>
+      <a href="#terminal">Terminal</a>
+      <a href="#coop">Contato</a>
+    </nav>
+    <div class="hud-toggles">
+      <button id="sfx-toggle" class="chip" aria-pressed="false" title="Efeitos sonoros 8-bit">SFX: OFF</button>
+      <button id="crt-toggle" class="chip" aria-pressed="true" title="Efeito de monitor CRT">CRT: ON</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section id="start" class="hero">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow">&gt; PLAYER 1 CONECTADO</p>
+          <h1 class="glitch" data-text="KEVIN ARAUJO">KEVIN ARAUJO</h1>
+          <p class="typer"><span class="prompt">kevin@dev.br:~$</span> <span id="typed"></span><span class="caret"></span></p>
+          <p class="hero-sub">
+            Desenvolvedor <b>full stack</b>, cientista da computação, técnico em redes e
+            <b>game dev</b> nas horas vagas.
+          </p>
+          <div class="hero-cta">
+            <a href="#ficha" class="btn btn-primary" data-sfx="start">▶ PRESS START</a>
+            <a href="#saves" class="btn">Carregar projetos</a>
+          </div>
+          <ul class="hero-meta">
+            <li><span>CLASSE</span>Full Stack Mage</li>
+            <li><span>RAÇA</span>Humano (cafeinado)</li>
+            <li><span>LVL</span>23</li>
+            <li><span>GUILDA</span>FIAP · PosTech</li>
+          </ul>
+        </div>
+
+        <div class="hero-avatar" aria-hidden="false">
+          <div class="avatar-frame">
+            <img src="https://github.com/KevinAraujo22.png" alt="Foto de Kevin Araujo" width="460" height="460" />
+            <div class="avatar-scan"></div>
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+          </div>
+          <div class="avatar-tag">
+            <span class="dot"></span> ONLINE · procurando party
+          </div>
+          <div class="orbit" aria-hidden="true">
+            <span>{ }</span><span>&lt;/&gt;</span><span>d20</span><span>⌘</span>
+          </div>
+        </div>
+      </div>
+      <a href="#ficha" class="scroll-hint" aria-label="Rolar para a ficha">▼ ROLE PRA BAIXO ▼</a>
+    </section>
+
+    <!-- ============ FICHA DE PERSONAGEM ============ -->
+    <section id="ficha" class="section">
+      <header class="section-head">
+        <span class="section-num">01</span>
+        <h2>Ficha do Personagem</h2>
+        <p>Clique num atributo para rolar um <b>d20</b>. Sim, é um teste de perícia.</p>
+      </header>
+
+      <div class="sheet">
+        <div class="panel sheet-bio">
+          <div class="panel-title">// BACKGROUND</div>
+          <dl class="bio-list">
+            <div><dt>Nome</dt><dd>Kevin Araujo</dd></div>
+            <div><dt>Idade</dt><dd>23 ciclos solares</dd></div>
+            <div><dt>Formação</dt><dd>Ciência da Computação</dd></div>
+            <div><dt>Ofício</dt><dd>Técnico em Redes de Computadores</dd></div>
+            <div><dt>Treinamento</dt><dd>Pós-graduação Full Stack · FIAP</dd></div>
+            <div><dt>Alinhamento</dt><dd>Leal Bom</dd></div>
+          </dl>
+          <div class="xp-block">
+            <div class="xp-label"><span>LVL 23</span><span id="xp-text">0 / 2400 XP</span></div>
+            <div class="xp-track"><i id="xp-fill"></i></div>
+          </div>
+        </div>
+
+        <div class="panel sheet-attrs">
+          <div class="panel-title">// ATRIBUTOS</div>
+          <div class="attrs" id="attrs"></div>
+          <div class="dice-out" id="dice-out" aria-live="polite">
+            <span class="die" id="die">20</span>
+            <p id="dice-msg">Escolha um atributo e role os dados.</p>
+          </div>
+        </div>
+
+        <div class="panel sheet-traits">
+          <div class="panel-title">// TALENTOS</div>
+          <ul class="traits">
+            <li><b>Poliglota</b> gosta de aprender novos idiomas.</li>
+            <li><b>Mestre de Mesa</b> — +5 em criar sistemas para fichas, rolagens e automações de RPG.</li>
+          
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INVENTÁRIO ============ -->
+    <section id="inventario" class="section">
+      <header class="section-head">
+        <span class="section-num">02</span>
+        <h2>Inventário</h2>
+        <p>Itens equipados. Passe o mouse (ou toque) para ver os atributos.</p>
+      </header>
+      <div class="inv-wrap">
+        <div class="inventory" id="inventory" role="list"></div>
+        <aside class="panel item-card" id="item-card" aria-live="polite">
+          <div class="panel-title">// ITEM</div>
+          <div class="item-empty">Selecione um item do inventário.</div>
+        </aside>
+      </div>
+      <div class="rarity-legend">
+        <span class="r-legendary">◆ Lendário</span>
+        <span class="r-epic">◆ Épico</span>
+        <span class="r-rare">◆ Raro</span>
+        <span class="r-common">◆ Comum</span>
+      </div>
+    </section>
+
+    <!-- ============ QUESTS ============ -->
+    <section id="quests" class="section">
+      <header class="section-head">
+        <span class="section-num">03</span>
+        <h2>Quest Log</h2>
+        <p>Missões ativas.</p>
+      </header>
+      <div class="quests" id="quest-list"></div>
+    </section>
+
+    <!-- ============ PROJETOS ============ -->
+    <section id="saves" class="section">
+      <header class="section-head">
+        <span class="section-num">04</span>
+        <h2>Save Files</h2>
+        <p>Cada cartucho é um projeto. Escolha um slot para carregar.</p>
+      </header>
+      <div class="filters" role="tablist" aria-label="Filtrar projetos">
+        <button class="chip active" data-filter="all" role="tab" aria-selected="true">Todos</button>
+        <button class="chip" data-filter="rpg" role="tab" aria-selected="false">🎲 RPG Tools</button>
+        <button class="chip" data-filter="web" role="tab" aria-selected="false">🌐 Web Apps</button>
+        <button class="chip" data-filter="api" role="tab" aria-selected="false">⚙ APIs & Backend</button>
+        <button class="chip" data-filter="game" role="tab" aria-selected="false">🕹 Games</button>
+      </div>
+      <div class="carts" id="carts"></div>
+      <div class="center">
+        <a class="btn" href="https://github.com/KevinAraujo22?tab=repositories" target="_blank" rel="noopener">Ver todos os saves no GitHub ↗</a>
+      </div>
+    </section>
+
+    <!-- ============ TERMINAL ============ -->
+    <section id="terminal" class="section">
+      <header class="section-head">
+        <span class="section-num">05</span>
+        <h2>Terminal</h2>
+        <p>Digite <code>help</code>.</p>
+      </header>
+      <div class="term panel" id="term">
+        <div class="term-bar">
+          <span class="tb r"></span><span class="tb y"></span><span class="tb g"></span>
+          <span class="term-title">kevin@kevinaraujo.dev.br — bash</span>
+        </div>
+        <div class="term-body" id="term-body" tabindex="0">
+          <div id="term-out"></div>
+          <form id="term-form" class="term-line" autocomplete="off">
+            <label for="term-in" class="prompt">visitante@kevin:~$</label>
+            <input id="term-in" type="text" spellcheck="false" autocapitalize="off" aria-label="Comando do terminal" />
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTATO ============ -->
+    <section id="coop" class="section">
+      <header class="section-head">
+        <span class="section-num">06</span>
+        <h2>Modo Co-op</h2>
+        <p>Bora montar uma party? Projeto, vaga ou mesa de RPG — chama.</p>
+      </header>
+      <div class="coop panel">
+        <div class="coop-text">
+          <p class="big">PLAYER 2<br />PRESS <span class="key">ENTER</span></p>
+          <p>Aberto a oportunidades como desenvolvedor, freelas e colaborações em ferramentas de RPG/jogos indie.</p>
+        </div>
+        <div class="coop-links" id="coop-links"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Kevin Araujo</p>
+    <p class="hint">pss… ↑ ↑ ↓ ↓ ← → ← → B A</p>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/main.js?v=2" defer></script>
+</body>
+</html>
